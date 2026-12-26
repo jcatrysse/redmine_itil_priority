@@ -78,4 +78,15 @@ class ItilHelpTextsTest < Redmine::IntegrationTest
     get '/projects/ecookbook/settings/itil_priority'
     assert_select 'textarea[name^=?]', 'tracker_settings', 0
   end
+
+  # The matrix is wider than the page on a narrow screen: it scrolls inside core's .autoscroll.
+  def test_the_matrix_scrolls_inside_the_page
+    log_user('admin', 'admin')
+    get '/settings/plugin/redmine_itil_priority'
+    assert_response :success
+    assert_select 'div.autoscroll > table.itil-priority-mapping', 1
+    get '/projects/1/settings/itil_priority'
+    assert_response :success
+    assert_select 'div.autoscroll > table.itil-priority-mapping', Project.find(1).trackers.size
+  end
 end

@@ -23,6 +23,7 @@
         <label for="tracker_settings_<%= tracker.id %>_mode"><%= l(:field_mode) %></label>
         <%= select_tag "tracker_settings[#{tracker.id}][mode]", options_for_select([[l(:label_mode_inactive), 'inactive'], [l(:label_mode_default), 'default'], [l(:label_mode_custom), 'custom']], mode), id: "tracker_settings_#{tracker.id}_mode" %>
       </p>
+      <div class="autoscroll">
       <table class="itil-priority-mapping <%= 'itil-disabled' if mode == 'default' %> <%= 'itil-hidden' if mode == 'inactive' %>">
         <tr>
           <th class="no-border"></th>
@@ -49,6 +50,7 @@
           <th><%= select_tag "tracker_settings[#{tracker.id}][priority_i3_u3]", options_from_collection_for_select(IssuePriority.active, :id, :name, t_settings["priority_i3_u3"]), disabled: disabled, data: { default_value: default_settings["priority_i3_u3"] } %></th>
         </tr>
       </table>
+      </div>
       <div class="itil-help-settings tabular <%= 'itil-hidden' if mode == 'inactive' %>">
       <% %w[urgency impact].each do |field| %>
         <% (1..3).each do |level| %>
