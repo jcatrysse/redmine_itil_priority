@@ -12,6 +12,7 @@
 * Impact, urgency and the link are not assignable (API, bulk edit) where ITIL priority is inactive
 * Fix: setting changes reach every server process (Puma workers), and a project that gets the module later has the filters without a restart
 * Fix: "is greater or equal" and "is less or equal" are offered on the impact and urgency filters only; on other list fields they ended in an error 500, and a query saved with one now says which filter is invalid
+* Fix: no empty priority block in the issue form, and no impact and urgency in the bulk edit, when the priority is hidden for the user (redmine_issue_field_visibility)
 * SVG icons on Redmine 6 and later (link toggle, context menu arrows)
 
 * Fix the issue context menu on Redmine 6.0 and later (error 500: missing keywords :records, :associations)

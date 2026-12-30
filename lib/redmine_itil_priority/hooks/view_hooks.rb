@@ -25,6 +25,7 @@ module RedmineItilPriority
           end
           return ''
         end
+        return '' if hidden_for_user?(issue)
 
         context[:controller].render_to_string(partial: 'issues/itil_priority', locals: context)
       end
@@ -59,6 +60,7 @@ module RedmineItilPriority
           end
           return ''
         end
+        return '' if context[:issues].any? { |i| hidden_for_user?(i) }
 
         context[:controller].render_to_string(partial: 'issues/itil_priority_bulk_edit', locals: context)
       end
@@ -91,6 +93,12 @@ module RedmineItilPriority
         ''
       end
 
+      private
+
+      # redmine_issue_field_visibility hides both along with the priority.
+      def hidden_for_user?(issue)
+        (%w[impact_id urgency_id] - issue.disabled_core_fields).empty?
+      end
     end
   end
 end

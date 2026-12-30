@@ -25,6 +25,23 @@ class ItilOverridePriorityUiTest < Redmine::IntegrationTest
     assert_select '#itil_priority_field[data-can-override=false]'
   end
 
+  # What redmine_issue_field_visibility does for a role that may not see the priority.
+  def test_form_has_no_empty_block_when_the_priority_is_hidden
+    Issue.any_instance.stubs(:disabled_core_fields).returns(%w[priority_id impact_id urgency_id itil_priority_linked])
+    log_user('jsmith', 'jsmith')
+    ['/projects/ecookbook/issues/new', '/issues/1/edit'].each do |path|
+      get path
+      assert_response :success
+      assert_select '#issue_subject'
+      assert_select '#itil_priority_field', 0
+    end
+    get '/issues/bulk_edit', params: { ids: [1, 3] }
+    assert_response :success
+    assert_select '#bulk_edit_form'
+    assert_select 'select[name=?]', 'issue[urgency_id]', 0
+    assert_select 'select[name=?]', 'issue[impact_id]', 0
+  end
+
   # The matrix may still point at a priority that was deactivated later; the
   # live display must know its name (OpenAI review of ebce172).
   def test_form_knows_the_names_of_inactive_priorities
