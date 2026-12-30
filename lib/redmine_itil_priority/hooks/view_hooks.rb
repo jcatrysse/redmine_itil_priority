@@ -4,6 +4,13 @@ module RedmineItilPriority
   module Hooks
     class ViewHooks < Redmine::Hook::ViewListener
       RedmineItilPriority.log { '[ITIL] Class ViewHooks loaded' }
+
+      # After core's own scripts, whose buildFilterRow it wraps; does nothing on
+      # a page without a filter form.
+      def view_layouts_base_html_head(_context = {})
+        javascript_include_tag('itil_priority_filters', plugin: 'redmine_itil_priority')
+      end
+
       def view_issues_form_details_bottom(context = {})
         issue = context[:issue]
         project = context[:project]
@@ -18,6 +25,7 @@ module RedmineItilPriority
           end
           return ''
         end
+        return '' if hidden_for_user?(issue)
 
         context[:controller].render_to_string(partial: 'issues/itil_priority', locals: context)
       end
@@ -52,10 +60,17 @@ module RedmineItilPriority
           end
           return ''
         end
+        return '' if context[:issues].any? { |i| hidden_for_user?(i) }
 
         context[:controller].render_to_string(partial: 'issues/itil_priority_bulk_edit', locals: context)
       end
 
+      private
+
+      # Asked of redmine_issue_field_visibility, when it is installed.
+      def hidden_for_user?(issue)
+        issue.respond_to?(:hidden_core_field?) && issue.hidden_core_field?('priority_id')
+      end
     end
   end
 end

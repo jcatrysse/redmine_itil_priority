@@ -11,7 +11,6 @@ module RedmineItilPriority
       extend ActiveSupport::Concern
 
       included do
-        Query.operators_by_filter_type[:list_optional] |= %w[>= <=]
         self.available_columns << QueryColumn.new(
           :impact_id,
           caption: :label_impact,
@@ -33,9 +32,9 @@ module RedmineItilPriority
         def initialize_available_filters
           initialize_available_filters_without_itil_priority
           return unless RedmineItilPriority.enabled_for_project?(project)
-          add_available_filter 'impact_id', type: :list_optional, label: :label_impact,
+          add_available_filter 'impact_id', type: QueryPatch::FILTER_TYPE, label: :label_impact,
                                        values: RedmineItilPriority.impact_options(project, nil)
-          add_available_filter 'urgency_id', type: :list_optional, label: :label_urgency,
+          add_available_filter 'urgency_id', type: QueryPatch::FILTER_TYPE, label: :label_urgency,
                                         values: RedmineItilPriority.urgency_options(project, nil)
         end
 

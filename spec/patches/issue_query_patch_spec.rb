@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative '../spec_helper'
+require_relative '../../lib/redmine_itil_priority/patches/query_patch'
 require_relative '../../lib/redmine_itil_priority/patches/issue_query_patch'
 
 RSpec.describe RedmineItilPriority::Patches::IssueQueryPatch do
@@ -84,6 +85,7 @@ RSpec.describe RedmineItilPriority::Patches::IssueQueryPatch do
       end
     end
 
+    Query.prepend RedmineItilPriority::Patches::QueryPatch
     IssueQuery.include RedmineItilPriority::Patches::IssueQueryPatch
   end
 
@@ -118,10 +120,11 @@ RSpec.describe RedmineItilPriority::Patches::IssueQueryPatch do
 
     query = IssueQuery.new(issues)
     expect(query.available_filters.keys).to include('impact_id', 'urgency_id')
-    expect(query.available_filters['impact_id'][:type]).to eq(:list_optional)
+    expect(query.available_filters['impact_id'][:type]).to eq(:itil_list_optional)
     expect(query.available_filters['impact_id'][:values]).to include(['Low impact', '1'])
     expect(query.available_filters['urgency_id'][:values]).to include(['Medium urgency', '2'])
-    expect(Query.operators_by_filter_type[:list_optional]).to include('>=', '<=', '*', '!*')
+    expect(Query.operators_by_filter_type[:itil_list_optional]).to eq(['=', '!', '!*', '*', '>=', '<='])
+    expect(Query.operators_by_filter_type[:list_optional]).to eq(['=', '!', '!*', '*'])
   end
 
   it 'filters issues by impact and urgency' do
