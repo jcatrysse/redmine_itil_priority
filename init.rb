@@ -3,6 +3,7 @@
 require_relative 'lib/redmine_itil_priority'
 require_relative 'lib/redmine_itil_priority/hooks/view_hooks'
 require_relative 'lib/redmine_itil_priority/patches/issue_patch'
+require_relative 'lib/redmine_itil_priority/patches/query_patch'
 require_relative 'lib/redmine_itil_priority/patches/issue_query_patch'
 require_relative 'lib/redmine_itil_priority/patches/projects_helper_patch'
 require_relative 'lib/redmine_itil_priority/patches/setting_patch'
@@ -41,6 +42,7 @@ Redmine::Plugin.register :redmine_itil_priority do
 end
 
 Issue.include RedmineItilPriority::Patches::IssuePatch
+Query.prepend RedmineItilPriority::Patches::QueryPatch
 IssueQuery.prepend RedmineItilPriority::Patches::IssueQueryPatch
 # On the controller's helper chain, not on ProjectsHelper: a plugin that alias-chains
 # ProjectsHelper#project_settings_tabs after this one (redmine_mail_digest) would copy a

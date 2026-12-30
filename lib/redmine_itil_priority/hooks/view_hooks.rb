@@ -4,6 +4,13 @@ module RedmineItilPriority
   module Hooks
     class ViewHooks < Redmine::Hook::ViewListener
       RedmineItilPriority.log { '[ITIL] Class ViewHooks loaded' }
+
+      # After core's own scripts, whose buildFilterRow it wraps; does nothing on
+      # a page without a filter form.
+      def view_layouts_base_html_head(_context = {})
+        javascript_include_tag('itil_priority_filters', plugin: 'redmine_itil_priority')
+      end
+
       def view_issues_form_details_bottom(context = {})
         issue = context[:issue]
         project = context[:project]

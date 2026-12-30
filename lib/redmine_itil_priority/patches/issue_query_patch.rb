@@ -13,7 +13,6 @@ module RedmineItilPriority
       # same two methods (see ProjectsHelperPatch).
       def self.prepended(base)
         base.class_eval do
-          Query.operators_by_filter_type[:list_optional] |= %w[>= <=]
           # Core's QueryColumn ignores a block and shows the raw 1..3; this one
           # shows the label (list, CSV, PDF and group headers alike).
           label_column = Class.new(QueryColumn) do
@@ -54,9 +53,9 @@ module RedmineItilPriority
         return unless RedmineItilPriority.enabled_for_project?(project)
 
         # Lazy, as core's own list filters: only computed when shown or used.
-        add_available_filter 'impact_id', type: :list_optional, label: :label_impact,
+        add_available_filter 'impact_id', type: QueryPatch::FILTER_TYPE, label: :label_impact,
                                           values: -> { RedmineItilPriority.impact_options(project, nil) }
-        add_available_filter 'urgency_id', type: :list_optional, label: :label_urgency,
+        add_available_filter 'urgency_id', type: QueryPatch::FILTER_TYPE, label: :label_urgency,
                                            values: -> { RedmineItilPriority.urgency_options(project, nil) }
       end
 
