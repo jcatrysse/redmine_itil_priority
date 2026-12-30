@@ -21,6 +21,13 @@
   .itil-help-current p, .itil-help-level p { margin:2px 0; }
   .itil-help-level { padding:2px 4px; }
   .itil-help-level.selected { background-color:#ffe9a8; }
+  /* core's phone layout: the priority under the two fields instead of beside them */
+  @media screen and (max-width: 899px) {
+    .itil-priority { min-width:0; width:100%; }
+    .real-priority { display:block; position:static; height:auto; padding:4px 0; }
+    .real-priority > .priority { position:static; }
+    .itil-help, .itil-help-current > div { margin-left:0; }
+  }
 </style>
 <% (1..3).each do |i| %>
   <% (1..3).each do |u| %>

@@ -2,6 +2,10 @@
   .itil-priority-mapping { border-collapse:collapse; border-spacing:0; }
   .itil-priority-mapping th, .itil-priority-mapping td { padding:10px 20px; border:1px solid #bbb; }
   .itil-priority-mapping th.no-border { border:0; }
+  /* core's phone layout gives a field the width of its column, too little for a label here */
+  @media screen and (max-width: 899px) {
+    .itil-priority-mapping input, .itil-priority-mapping select { min-width:160px; }
+  }
 </style>
 <fieldset>
   <legend><%= l(:field_priority) %></legend>
